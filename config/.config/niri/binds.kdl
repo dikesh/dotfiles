@@ -11,8 +11,11 @@ binds {
   Mod+S         { spawn-sh "playerctl play-pause"; }
   Mod+P         { spawn "~/scripts/kitty-sessions.fish"; }
   Mod+Shift+F12 { spawn "fish" "-c" "xscreenrec"; }
-  Print         { spawn "fish" "-c" "xscreenshot screen"; }
-  Shift+Print   { spawn "fish" "-c" "xscreenshot region"; }
+  Print            { spawn "~/scripts/screenshot.sh" "screen-copy"; }
+  Shift+Print      { spawn "~/scripts/screenshot.sh" "region-copy"; }
+  Ctrl+Print       { spawn "~/scripts/screenshot.sh" "screen-save"; }
+  Ctrl+Shift+Print { spawn "~/scripts/screenshot.sh" "region-save"; }
+  Mod+Print        { spawn "~/scripts/screenshot.sh"; }
 
   // Volume binds
   XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "topbarctl volume-up || wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+"; }

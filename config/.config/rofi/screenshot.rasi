@@ -1,0 +1,106 @@
+configuration {
+    show-icons: false;
+    kb-move-char-back: "Control+b";
+    kb-move-char-forward: "Control+f";
+    kb-row-left: "Left";
+    kb-row-right: "Right";
+    me-select-entry: "MousePrimary";
+    me-accept-entry: "!MousePrimary";
+}
+
+* {
+    font: "JetBrainsMono Nerd Font Propo 11";
+    ink: #111a22;
+    card: #1a2833;
+    line: #364c5a;
+    muted: #a4b4c1;
+    accent: #6de5d5;
+    text: #ecf4fb;
+    background-color: transparent;
+    text-color: @text;
+}
+
+window {
+    location: center;
+    anchor: center;
+    width: 920px;
+    height: 304px;
+    padding: 20px;
+    border: 1px solid;
+    border-color: @line;
+    border-radius: 16px;
+    background-color: @ink;
+}
+
+mainbox {
+    spacing: 14px;
+    children: [ "capture-header", "listview", "textbox-keys" ];
+}
+
+capture-header {
+    expand: false;
+    orientation: horizontal;
+    spacing: 12px;
+    children: [ "textbox-title", "textbox-format" ];
+}
+
+textbox-title {
+    str: "󰄀  Capture";
+    font: "JetBrainsMono Nerd Font Propo Bold 17";
+    vertical-align: 0.5;
+}
+
+textbox-format {
+    str: "PNG";
+    expand: false;
+    padding: 4px 12px;
+    border: 1px solid;
+    border-color: @line;
+    border-radius: 12px;
+    text-color: @accent;
+    vertical-align: 0.5;
+}
+
+listview {
+    lines: 2;
+    columns: 3;
+    flow: horizontal;
+    fixed-columns: true;
+    fixed-height: true;
+    scrollbar: false;
+    spacing: 12px;
+}
+
+element {
+    children: [ "element-text" ];
+    padding: 8px 12px;
+    border: 1px solid;
+    border-radius: 9px;
+    border-color: @line;
+    cursor: pointer;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: @card;
+}
+
+element selected.normal {
+    background-color: #253c46;
+    border-color: @accent;
+}
+
+element-text {
+    text-color: inherit;
+    background-color: transparent;
+    vertical-align: 0.5;
+    cursor: inherit;
+}
+
+textbox-keys {
+    expand: false;
+    str: "Arrow keys  navigate    ·    Enter  capture    ·    Esc  cancel";
+    font: "JetBrainsMono Nerd Font Propo 9";
+    text-color: @muted;
+    horizontal-align: 0.5;
+}
