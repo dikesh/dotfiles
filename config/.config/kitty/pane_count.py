@@ -20,7 +20,8 @@ def _badge(os_window_id, count, cell_size):
     height = len(pixels) // (4 * width)
     radius = max(19, hypot(width, height) / 2 + 3)
     size = 2 * (ceil(radius) + 8)
-    image_height = size + 10  # Extra transparent padding below the ring.
+    # Leave room below the ring for a statusline and command line.
+    image_height = size + 10 + 2 * cell_height
     center = (size - 1) / 2
     rgba = bytearray(b'\xd4\xe0\xee\x00' * (size * image_height))
     for y in range(size):
